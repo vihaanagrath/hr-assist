@@ -15,8 +15,12 @@ DEFAULTS = {"offline": False, "current_only": True, "include_fixtures": False}
 def get_agent(force_offline: bool):
     if not config.CHUNKS_FILE.exists() or not config.CHROMA_DIR.exists():
         from hr_assist.index import build_index      # first start on a new machine or host: build the policy index
-        build_index()
-    return HRAssist(force_offline=force_offline)
+        print("[startup] building the policy index...", flush=True)
+        print("[startup] index built:", build_index(), flush=True)
+    print("[startup] loading the agent...", flush=True)
+    agent = HRAssist(force_offline=force_offline)
+    print("[startup] ready.", flush=True)
+    return agent
 
 
 def message_allowed() -> bool:

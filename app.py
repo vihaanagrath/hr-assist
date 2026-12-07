@@ -4,8 +4,12 @@ Two pages:
   /          the employee's view: a chat with HR Assist            (ui/employee.py)
   /backend   how it works: the workflow canvas, data and tests     (ui/backend.py)
 """
+import faulthandler
 import hmac
 import os
+import sys
+
+faulthandler.enable(file=sys.stderr)      # if a native library crashes, print where, so the host's log shows it
 
 import streamlit as st
 

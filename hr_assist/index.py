@@ -34,7 +34,8 @@ def build_index() -> dict:
         shutil.rmtree(config.CHROMA_DIR)
 
     chunks = load_all_chunks()
-    vectors = [v.tolist() for v in get_embedder().embed([c.search_text for c in chunks])]
+    # Small batches keep memory low: one big batch of long sections needs several GB, which a free host does not have.
+    vectors = [v.tolist() for v in get_embedder().embed([c.search_text for c in chunks], batch_size=8)]
 
     collection = get_collection(create=True)
     collection.add(
