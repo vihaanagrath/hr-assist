@@ -1,0 +1,15 @@
+# secrets: never commit these
+.env
+.streamlit/secrets.toml
+
+# generated on first start (index, databases, mock HR records)
+data/
+hris_data/
+
+# local only
+.venv/
+.claude/
+__pycache__/
+*.pyc
+.DS_Store
+Archive.zip

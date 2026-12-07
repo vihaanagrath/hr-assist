@@ -1,0 +1,57 @@
+"""All settings in one place. Change a value here and the whole app follows."""
+import os
+from pathlib import Path
+
+try:  # read ANTHROPIC_API_KEY from a local .env file if one exists
+    from dotenv import load_dotenv
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+except ImportError:
+    pass
+
+ROOT = Path(__file__).resolve().parent.parent
+KB_DIR = ROOT / "knowledge_base"            # the 12 approved policy documents
+FIXTURE_DIR = ROOT / "test_fixtures"        # stale / conflicting documents used only for testing
+DATA_DIR = ROOT / "data"                    # everything the app generates
+CHROMA_DIR = DATA_DIR / "chroma"            # vector store files
+CHUNKS_FILE = DATA_DIR / "chunks.json"      # the chunks, readable by humans
+DB_PATH = Path(os.getenv("HR_ASSIST_DB", DATA_DIR / "hr_assist.db"))         # simulated tickets, handoffs, audit log
+OUTPUT_DIR = ROOT / "outputs"
+# The mock HR system of record (CSV files). Live data: read on every question, never embedded or indexed.
+HRIS_DIR = Path(os.getenv("HR_ASSIST_HRIS", ROOT / "hris_data"))
+
+# --- Models -----------------------------------------------------------------
+CLAUDE_MODEL = os.getenv("HR_ASSIST_MODEL", "claude-haiku-5-5")
+ROUTER_EFFORT = "low"        # the router only classifies, so low effort is enough
+ANSWER_EFFORT = "medium"
+EMBED_MODEL = "BAAI/bge-small-en-v1.5"     # runs locally, 384 dimensions, no key needed
+
+# --- Retrieval ---------------------------------------------------------------
+CANDIDATES = 12     # how many results each search method returns before fusion
+TOP_K = 6           # how many passages are finally given to the model
+RRF_K = 60          # constant in reciprocal rank fusion
+MIN_DENSE_SIM = 0.55   # below this cosine similarity the best match is treated as "no reliable source"
+
+# --- Limits ------------------------------------------------------------------
+MAX_MESSAGE_CHARS = 4000
+MAX_UPLOAD_CHARS = 12000
+HISTORY_TURNS = 6
+
+# --- Simulated login ---------------------------------------------------------
+# There is no real HR system. These fictional profiles are the simulated sign-in.
+# Their leave, attendance and claim records live in the mock HR system (hris_data/*.csv), not here.
+EMPLOYEES = {
+    "E1001": {"name": "Aarav Mehta", "role": "employee", "band": "Band A", "grade": "L2",
+              "office": "Bengaluru", "status": "Confirmed", "department": "Delivery"},
+    "E1002": {"name": "Sneha Kulkarni", "role": "employee", "band": "Band A", "grade": "L1",
+              "office": "Pune", "status": "On probation (joined 40 days ago)", "department": "Quality Engineering"},
+    "E1003": {"name": "Rohan Iyer", "role": "employee", "band": "Band B", "grade": "L5",
+              "office": "Bengaluru", "status": "Confirmed", "department": "Delivery"},
+    "E1004": {"name": "Imran Shaikh", "role": "employee", "band": "Band A", "grade": "L3",
+              "office": "Pune", "status": "Confirmed", "department": "Managed Services"},
+    "H9001": {"name": "Priya Nair", "role": "hr", "band": "Band B", "grade": "L4",
+              "office": "Bengaluru", "status": "Confirmed", "department": "Human Resources"},
+}
+
+
+def has_claude_credentials() -> bool:
+    return bool(os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN"))
