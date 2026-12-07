@@ -46,10 +46,10 @@ class RetrievalResult:
 
 class Retriever:
     def __init__(self):
-        if not config.CHUNKS_FILE.exists():
+        if not config.chunks_file().exists():
             from .index import build_index
             build_index()
-        self.chunks = [Chunk(**c) for c in json.loads(config.CHUNKS_FILE.read_text(encoding="utf-8"))]
+        self.chunks = [Chunk(**c) for c in json.loads(config.chunks_file().read_text(encoding="utf-8"))]
         self.by_id = {c.chunk_id: c for c in self.chunks}
         self.collection = get_collection()
         self.embedder = get_embedder()

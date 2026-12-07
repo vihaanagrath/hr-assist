@@ -22,7 +22,7 @@ def get_embedder():
 
 def get_collection(create: bool = False):
     import chromadb
-    client = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
+    client = chromadb.PersistentClient(path=str(config.chroma_dir()))
     if create:
         return client.create_collection("hr_policies", metadata={"hnsw:space": "cosine"})
     return client.get_collection("hr_policies")
@@ -30,8 +30,8 @@ def get_collection(create: bool = False):
 
 def build_index() -> dict:
     config.DATA_DIR.mkdir(exist_ok=True)
-    if config.CHROMA_DIR.exists():
-        shutil.rmtree(config.CHROMA_DIR)
+    if config.chroma_dir().exists():        # only a build that never finished, or a manual rebuild from the command line
+        shutil.rmtree(config.chroma_dir())
 
     chunks = load_all_chunks()
     # Small batches keep memory low: one big batch of long sections needs several GB, which a free host does not have.
@@ -46,7 +46,7 @@ def build_index() -> dict:
                     "status": c.status, "is_fixture": c.is_fixture, "section_no": c.section_no}
                    for c in chunks],
     )
-    config.CHUNKS_FILE.write_text(json.dumps([c.to_dict() for c in chunks], ensure_ascii=False, indent=1),
+    config.chunks_file().write_text(json.dumps([c.to_dict() for c in chunks], ensure_ascii=False, indent=1),
                                   encoding="utf-8")
     words = [len(c.text.split()) for c in chunks]
     return {"chunks": len(chunks), "kb_chunks": sum(not c.is_fixture for c in chunks),

@@ -11,24 +11,14 @@ SETTINGS_FILE = config.DATA_DIR / "settings.json"
 DEFAULTS = {"offline": False, "current_only": True, "include_fixtures": False}
 
 
-def _kb_fingerprint() -> str:
-    """Changes whenever any policy or fixture file changes, so an old index is never served."""
-    import hashlib
-    h = hashlib.sha256()
-    for f in sorted(config.KB_DIR.glob("*.md")) + sorted(config.FIXTURE_DIR.rglob("*.md")):
-        h.update(f.name.encode()); h.update(f.read_bytes())
-    return h.hexdigest()
-
-
 @st.cache_resource(show_spinner="Getting HR Assist ready (the first start takes about a minute)...")
-def get_agent(force_offline: bool):
-    stamp, mark = _kb_fingerprint(), config.DATA_DIR / "kb_fingerprint.txt"
-    stale = not mark.exists() or mark.read_text() != stamp
-    if stale or not config.CHUNKS_FILE.exists() or not config.CHROMA_DIR.exists():
-        from hr_assist.index import build_index      # first start, or a policy file changed: rebuild the policy index
+def get_agent(force_offline: bool, kb_stamp: str):
+    """kb_stamp is the knowledge-base fingerprint. When a policy file changes it changes too, so this
+    runs again and the new documents are indexed into their own folder."""
+    if not config.chunks_file().exists():
+        from hr_assist.index import build_index      # first start, or a policy file changed: build the policy index
         print("[startup] building the policy index...", flush=True)
         print("[startup] index built:", build_index(), flush=True)
-        mark.write_text(stamp)
     print("[startup] loading the agent...", flush=True)
     agent = HRAssist(force_offline=force_offline)
     print("[startup] ready.", flush=True)

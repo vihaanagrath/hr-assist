@@ -45,7 +45,7 @@ if "session" not in st.session_state:
     reset()
 
 settings = load_settings()
-agent = get_agent(settings["offline"])
+agent = get_agent(settings["offline"], config.kb_fingerprint())
 session: Session = st.session_state.session
 session.current_only, session.include_fixtures = settings["current_only"], settings["include_fixtures"]
 emp_id = st.session_state.employee_id

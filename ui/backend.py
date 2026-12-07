@@ -17,8 +17,8 @@ st.markdown("""<style>
 </style>""", unsafe_allow_html=True)
 
 settings = load_settings()
-agent = get_agent(settings["offline"])
-chunks = json.loads(config.CHUNKS_FILE.read_text(encoding="utf-8")) if config.CHUNKS_FILE.exists() else []
+agent = get_agent(settings["offline"], config.kb_fingerprint())
+chunks = json.loads(config.chunks_file().read_text(encoding="utf-8")) if config.chunks_file().exists() else []
 kb_chunks = [c for c in chunks if not c["is_fixture"]]
 
 head = st.columns([5, 1.3])

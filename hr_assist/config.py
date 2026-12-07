@@ -12,8 +12,28 @@ ROOT = Path(__file__).resolve().parent.parent
 KB_DIR = ROOT / "knowledge_base"            # the 14 approved policy and guide documents
 FIXTURE_DIR = ROOT / "test_fixtures"        # stale / conflicting documents used only for testing
 DATA_DIR = ROOT / "data"                    # everything the app generates
-CHROMA_DIR = DATA_DIR / "chroma"            # vector store files
-CHUNKS_FILE = DATA_DIR / "chunks.json"      # the chunks, readable by humans
+
+
+def kb_fingerprint() -> str:
+    """A short code that changes whenever any policy or fixture file changes."""
+    import hashlib
+    h = hashlib.sha256()
+    for f in sorted(KB_DIR.glob("*.md")) + sorted(FIXTURE_DIR.rglob("*.md")):
+        h.update(f.name.encode())
+        h.update(f.read_bytes())
+    return h.hexdigest()[:10]
+
+
+# Each version of the knowledge base gets its own index folder, named after its fingerprint. A changed
+# policy is therefore indexed into a new folder: a running app never deletes the index it has open.
+def chroma_dir() -> Path:          # vector store files
+    return DATA_DIR / f"chroma_{kb_fingerprint()}"
+
+
+def chunks_file() -> Path:         # the chunks, readable by humans; written last, so it also marks a finished index
+    return DATA_DIR / f"chunks_{kb_fingerprint()}.json"
+
+
 DB_PATH = Path(os.getenv("HR_ASSIST_DB", DATA_DIR / "hr_assist.db"))         # simulated tickets, handoffs, audit log
 OUTPUT_DIR = ROOT / "outputs"
 # The mock HR system of record (CSV files). Live data: read on every question, never embedded or indexed.
