@@ -8,7 +8,11 @@ import faulthandler
 import hmac
 import os
 import sys
+import time
 
+os.environ.setdefault("TZ", "Asia/Kolkata")   # hosts run on UTC; the fictional company is in India
+if hasattr(time, "tzset"):
+    time.tzset()
 faulthandler.enable(file=sys.stderr)      # if a native library crashes, print where, so the host's log shows it
 
 import streamlit as st

@@ -9,7 +9,7 @@ from hr_assist.uploads import extract_text
 from ui.common import get_agent, load_settings, message_allowed
 
 st.markdown("""<style>
-.block-container {max-width: 880px; padding-top: 2.2rem; padding-bottom: 6rem;}
+.block-container {max-width: 880px; padding-top: 3.6rem; padding-bottom: 6rem;}
 [data-testid="stSidebar"] {border-right: 1px solid #e5e9f2;}
 .brand {font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em;} .brand span {color: #1d4ed8;}
 .who {font-weight: 650; font-size: 1.02rem;} .dim {color: #64748b; font-size: .84rem; line-height: 1.45;}

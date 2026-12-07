@@ -11,7 +11,7 @@ from hr_assist.seed_records import seed
 from ui.common import get_agent, load_settings, message_allowed, save_settings
 
 st.markdown("""<style>
-.block-container {padding-top: 1.6rem; max-width: 1800px;}
+.block-container {padding-top: 3.4rem; max-width: 1800px;}
 [data-testid="stSidebar"] {display: none;} [data-testid="stSidebarCollapsedControl"] {display: none;}
 .brand {font-size: 1.3rem; font-weight: 700;} .brand span {color: #1d4ed8;} .dim {color: #64748b; font-size: .9rem;}
 </style>""", unsafe_allow_html=True)
