@@ -29,7 +29,26 @@ def connect():
     con = sqlite3.connect(config.DB_PATH)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
+    _scrub_identity(con)
     return con
+
+
+def _scrub_identity(con):
+    """The audit log and traces are anonymous. Rows written by an older version that still carry an
+    employee ID are cleaned once: the ID and name are removed from the text and the ID column is emptied."""
+    from .guardrails import anonymise
+    for table, fields in (("audit_log", ("message", "reply", "guardrail_events")), ("traces", ("message", "trace"))):
+        old = con.execute(f"SELECT * FROM {table} WHERE employee_id IS NOT NULL").fetchall()
+        for row in old:
+            emp = row["employee_id"]
+            name = config.EMPLOYEES.get(emp, {}).get("name", "")
+            values = [anonymise(row[f], emp, name) for f in fields]
+            sets = ", ".join(f"{f}=?" for f in fields)
+            con.execute(f"UPDATE {table} SET {sets}, employee_id=NULL WHERE id=?", (*values, row["id"]))
+        if old:
+            if table == "audit_log":
+                con.execute("UPDATE audit_log SET session_id=NULL")
+            con.commit()
 
 
 def _now():
@@ -54,19 +73,20 @@ def create_handoff(employee_id, category, summary, policy_refs, urgency, next_st
         return f"HND-{cur.lastrowid:04d}"
 
 
-def log_turn(session_id, employee_id, message, route, sources, events, reply, latency_ms, model):
+def log_turn(message, route, sources, events, reply, latency_ms, model):
+    """One row per turn, with no employee ID and no session ID: the log shows what was asked, not who asked."""
     with connect() as con:
         con.execute("INSERT INTO audit_log (ts, session_id, employee_id, message, route, sources, guardrail_events, "
                     "reply, latency_ms, model) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                    (_now(), session_id, employee_id, message, route, json.dumps(sources), json.dumps(events),
+                    (_now(), None, None, message, route, json.dumps(sources), json.dumps(events),
                      reply, latency_ms, model))
 
 
-def save_trace(employee_id, message, route, trace: dict):
-    """The full step-by-step record of one message, shown on the Backend workflow canvas."""
+def save_trace(message, route, trace: dict):
+    """The full step-by-step record of one message, shown on the Backend workflow canvas. Stored without identity."""
     with connect() as con:
         con.execute("INSERT INTO traces (ts, employee_id, message, route, trace) VALUES (?,?,?,?,?)",
-                    (_now(), employee_id, message, route, json.dumps(trace, default=str)))
+                    (_now(), None, message, route, json.dumps(trace, default=str)))
 
 
 def rows(table, employee_id=None, limit=200):

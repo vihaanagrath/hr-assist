@@ -56,7 +56,7 @@ with tabs[0]:
                     st.rerun()
         with left:
             if traces:
-                label = lambda t: f"{t['ts'][11:19]}  {config.EMPLOYEES.get(t['employee_id'], {}).get('name', t['employee_id']).split()[0]}:  {t['message'][:70]}  → {t['route']}"
+                label = lambda t: f"{t['ts'][11:19]}  {t['message'][:80]}  → {t['route']}"
                 picked = st.selectbox("Message", traces, format_func=label, label_visibility="collapsed")
             else:
                 picked = None
@@ -151,10 +151,12 @@ with tabs[4]:
 
 # ----------------------------------------------------------------------------- HR queue and audit
 with tabs[5]:
-    st.caption("What a person in HR would see. Simulated: nothing is sent anywhere.")
+    st.caption("What a person in HR would see. Simulated: nothing is sent anywhere. Handoffs and submitted requests "
+               "carry the employee's ID because the employee chose to send them. Ordinary questions do not: the audit "
+               "log and the workflow traces are stored with no employee ID or name.")
     for title, table, cols in [("Handoffs to HR", "handoffs", ["id", "created_at", "employee_id", "category", "summary", "urgency", "next_step", "status"]),
                                ("Requests prepared through HR Assist", "tickets", ["id", "created_at", "employee_id", "type", "fields", "status"]),
-                               ("Audit log (latest 100 turns)", "audit_log", ["ts", "employee_id", "message", "route", "sources", "guardrail_events", "latency_ms", "model"])]:
+                               ("Audit log (latest 100 turns, stored without employee identity)", "audit_log", ["ts", "message", "route", "sources", "guardrail_events", "latency_ms", "model"])]:
         st.markdown(f"**{title}**")
         rows = db.rows(table, limit=100)
         if rows:

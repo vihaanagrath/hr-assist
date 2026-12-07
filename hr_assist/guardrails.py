@@ -136,3 +136,17 @@ def verify_citations(citations: list[dict], passages: list) -> list[dict]:
         if quote and quote in _norm(passages[idx].text):
             verified.append(c)
     return verified
+
+
+def anonymise(text: str, employee_id: str, name: str) -> str:
+    """Remove who is asking from anything kept in the audit log or the trace.
+
+    The employee ID, full name and first name are replaced with a neutral tag. The words of the
+    question are kept, so a message that itself names someone is not changed by this.
+    """
+    if not text:
+        return text
+    parts = [employee_id, name] + name.split()[:1]
+    for part in sorted({p for p in parts if p}, key=len, reverse=True):
+        text = re.sub(rf"\b{re.escape(part)}\b", "[employee]", text, flags=re.I)
+    return text

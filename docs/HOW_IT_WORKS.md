@@ -57,7 +57,7 @@ Claude never searches the documents and never decides what happens next. Ordinar
 | 4b. Records lookup | Code | Only if the router says the question needs the employee's own data. Code reads the CSV rows for the signed-in employee, calculates the balances, and passes the result to stage 5 as one more citable document. This is a lookup by employee ID, not a search, and it is not part of the RAG index |
 | 5. Answer | Claude | Receives the best passages (and the record, if one was read) as documents and writes the reply. The API returns the exact quote behind each claim |
 | 6. Output checks | Code | Each quote is checked against the passage. A reply with no verified citation is blocked. Sentences claiming an approval or a personal record are removed |
-| 7. Record | Code | Tickets and handoffs are saved; every turn goes to the audit log with secrets masked |
+| 7. Record | Code | Tickets and handoffs are saved; every turn goes to the audit log with secrets masked and without the employee's ID or name |
 
 ### How the passages are found (stage 4)
 
@@ -117,7 +117,7 @@ It is dynamic: when a leave request is confirmed in chat, a Pending row is appen
 | Passwords, OTPs, identity numbers | Masked before storage and before the model | `guardrails.mask_secrets` |
 | HR queue | Handoffs, tickets and the audit log are on the Backend page, not in the employee's view | `ui/backend.py` |
 | Model failure | A failed call returns an honest error, never a guess | `pipeline.handle` |
-| Audit | Every turn is logged with route, sources and guardrail events | `db.log_turn` |
+| Audit | Every turn is logged with route, sources and guardrail events, with no employee ID or name | `db.log_turn` |
 
 ## 5. What is simulated
 

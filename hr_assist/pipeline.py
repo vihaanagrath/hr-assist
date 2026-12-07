@@ -11,6 +11,7 @@
 
 The model never decides what happens next. Code does.
 """
+import json
 import re
 import time
 import uuid
@@ -205,9 +206,14 @@ class HRAssist:
         turn.latency_ms = int((time.time() - started) * 1000)
         masked, _ = g.mask_secrets(message[:config.MAX_MESSAGE_CHARS])
         session.history += [{"role": "employee", "text": masked}, {"role": "assistant", "text": turn.reply}]
-        db.log_turn(session.session_id, session.employee_id, masked, turn.route,
-                    [c["label"] for c in turn.citations], turn.events, turn.reply, turn.latency_ms, turn.model)
-        db.save_trace(session.employee_id, masked, turn.route, self.trace_of(turn, masked))
+        # Privacy: what is kept for audit shows what was asked, never who asked. The employee ID and name
+        # are stripped from the message, the reply, the events and the trace, and no ID is stored with them.
+        name = config.EMPLOYEES[session.employee_id]["name"]
+        anon = lambda s: g.anonymise(s, session.employee_id, name)
+        db.log_turn(anon(masked), turn.route, [c["label"] for c in turn.citations],
+                    [anon(e) for e in turn.events], anon(turn.reply), turn.latency_ms, turn.model)
+        trace = json.loads(anon(json.dumps(self.trace_of(turn, masked), default=str, ensure_ascii=False)))
+        db.save_trace(anon(masked), turn.route, trace)
         return turn
 
     @staticmethod

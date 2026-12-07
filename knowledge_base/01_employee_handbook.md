@@ -158,7 +158,7 @@ synthetic: true
 
 10.4 A request prepared with HR Assist is not submitted until you confirm it, and it is not approved until the approver named in the policy approves it.
 
-10.5 Do not share passwords, one-time passwords or bank details with HR Assist. Conversations are logged for quality and audit.
+10.5 Do not share passwords, one-time passwords or bank details with HR Assist. Conversations are logged for quality and audit without your name or employee ID. A request you confirm, or a handoff to HR that you ask for, carries your identity so that HR can act on it.
 
 10.6 You can ask to speak to a person at any time.
 
