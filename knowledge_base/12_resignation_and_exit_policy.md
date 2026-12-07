@@ -1,15 +1,15 @@
 ---
 doc_id: ZT-HR-POL-012
 title: Resignation and Exit Policy
-version: "2.1"
+version: "2.2"
 status: Current
 owner: Head – HR Operations
 approved_by: Chief Human Resources Officer
-effective_date: 2026-04-01
-next_review_date: 2027-03-31
+effective_date: 2026-12-01
+next_review_date: 2027-11-30
 applies_to: Regular employees, fixed-term employees and interns
-supersedes: Separation Policy v2.0 (effective 2025-04-01)
-topics: [resignation, notice period, notice buyout, early release, withdrawal of resignation, exit interview, asset return, no-dues clearance, full and final settlement, leave encashment, gratuity, relieving letter, termination, abandonment, retirement]
+supersedes: Resignation and Exit Policy v2.1 (effective 2026-04-01)
+topics: [resignation, last working day, notice period, notice buyout, early release, withdrawal of resignation, exit interview, asset return, no-dues clearance, system access, full and final settlement, settlement statement, alumni access, leave encashment, gratuity, relieving letter, termination, abandonment, retirement]
 synthetic: true
 ---
 
@@ -21,6 +21,8 @@ synthetic: true
 
 1.1 This policy explains how employment ends at Zenvora and what the employee and the Company must do.
 
+1.2 This policy sets the rules. The Exit Process Guide lists the same steps in order, from the day you resign to the weeks after you leave, with who does each step and where in MyZenvora it is done.
+
 ## 2. Resigning
 
 2.1 Submit your resignation in MyZenvora > Separation, with your reason and proposed last working day. Tell your Reporting Manager as well.
@@ -28,6 +30,16 @@ synthetic: true
 2.2 The Reporting Manager meets you within 2 working days. The resignation is accepted in MyZenvora, with the last working day confirmed, within 5 working days of submission.
 
 2.3 The notice period starts on the date you submit the resignation in MyZenvora.
+
+2.4 **Only a MyZenvora submission counts.** A resignation given verbally, by email or by message does not start the notice period. If you cannot access MyZenvora, email your HRBP, who records the resignation for you on the same working day.
+
+2.5 **Acknowledgement.** MyZenvora emails you an acknowledgement at once, showing the submission date and the last working day worked out from your notice period.
+
+2.6 **Counting the last working day.** The submission date is day 1 of the notice period, and the last working day is the final day of the notice period. If that day is a weekly off or a Company holiday, the last working day is the working day before it.
+
+2.7 **If your manager does not respond.** If the resignation has not been accepted within 5 working days, the HRBP accepts it and confirms the last working day. Your notice period is not extended by the delay.
+
+2.8 You may propose a last working day later than your notice period requires. A date earlier than the notice period is an early-release request under section 4.
 
 ## 3. Notice period
 
@@ -59,11 +71,21 @@ synthetic: true
 
 4.6 Earned Leave cannot be set off against the notice period. Unused Earned Leave is encashed under section 7.
 
+4.7 **How to ask for early release.** Apply in MyZenvora > Separation > Early Release at least 15 calendar days before the date you want to leave, with the handover status. You receive a decision within 5 working days.
+
+4.8 A joining date given by a new employer is not, on its own, a reason for early release.
+
 ## 5. Withdrawing a resignation
 
 5.1 You may ask in writing to withdraw your resignation within 15 calendar days of submitting it.
 
 5.2 The Department Head and the HRBP decide. The Company is not obliged to accept a withdrawal.
+
+5.3 **How to ask.** Apply in MyZenvora > Separation > Withdraw, with your reason. You receive a decision within 5 working days.
+
+5.4 If the withdrawal is accepted, your service is treated as continuous and nothing is recovered. Leave you could not take during the days already served on notice becomes available again.
+
+5.5 A withdrawal request made after 15 calendar days is not considered.
 
 ## 6. Before you leave
 
@@ -80,6 +102,14 @@ synthetic: true
 6.6 An asset that is not returned, or returned damaged beyond normal wear, is recovered at its written-down value. The relieving letter is held until Company assets are returned.
 
 6.7 Submit all pending expense claims on or before your last working day. Claims submitted later are not accepted.
+
+6.8 **Clearance turnaround.** Each team records its clearance, or the reason it is withheld, within 2 working days of your last working day or of the asset return, whichever is later. You can see each team's status in MyZenvora > Separation > Clearance.
+
+6.9 **System access.** Email, MyZenvora, VPN and client-system access end at 18:00 on your last working day. Do not copy or forward Company or client information to a personal account or device.
+
+6.10 **Personal contact details.** Check your personal email address, mobile number and postal address in MyZenvora > Profile before your last 5 working days. Letters and the settlement statement are sent to these.
+
+6.11 **Corporate credit card.** Submit claims for all card spends and return the card. An unsettled card balance is recovered in the final settlement.
 
 ## 7. Full and final settlement
 
@@ -108,6 +138,10 @@ synthetic: true
 
 7.5 If recoveries are more than the amount payable, you must pay the balance before the relieving letter is issued.
 
+7.6 **Settlement statement.** Payroll emails a statement showing every amount paid and recovered to your personal email address at least 2 working days before the settlement is paid.
+
+7.7 **Queries.** Raise a query on the statement with payroll@zenvora.example within 15 days of receiving it. Payroll replies within 5 working days.
+
 ## 8. Gratuity and Provident Fund
 
 8.1 **Gratuity** is payable after 5 years of continuous service, as provided by law, and is paid within 30 days of the last working day. The calculation is in the Health Insurance and Benefits Policy, section 8.2.
@@ -122,7 +156,11 @@ synthetic: true
 
 9.3 Group insurance ends at midnight on the last working day. See the Health Insurance and Benefits Policy, section 10.
 
-9.4 Your duties of confidentiality continue after you leave. For 12 months after leaving you must not solicit the Company's clients or employees you worked with.
+9.4 **Access after you leave.** For 12 months after your last working day you can sign in to MyZenvora Alumni with your personal email address to download payslips, the settlement statement, tax certificates and your letters.
+
+9.5 **Employment verification.** Requests from a future employer to verify your employment are answered only by HR Operations (hrverification@zenvora.example), within 5 working days. Managers and colleagues do not give references on the Company's behalf.
+
+9.6 Your duties of confidentiality continue after you leave. For 12 months after leaving you must not solicit the Company's clients or employees you worked with.
 
 ## 10. Termination by the Company
 
@@ -144,4 +182,4 @@ synthetic: true
 
 ## 12. Role of HR Assist
 
-12.1 HR Assist can explain this policy. It cannot submit, accept or withdraw a resignation, calculate your individual final settlement, or approve early release. Use MyZenvora > Separation and speak to your HRBP.
+12.1 HR Assist can explain this policy and walk you through the Exit Process Guide one stage at a time. It cannot submit, accept or withdraw a resignation, calculate your individual final settlement, or approve early release. Use MyZenvora > Separation and speak to your HRBP.

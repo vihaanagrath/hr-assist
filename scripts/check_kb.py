@@ -27,6 +27,7 @@ TITLES = {
     "Payroll and Compensation FAQ": "07", "Code of Conduct": "08",
     "Grievance Redressal Policy": "09", "POSH Policy": "10",
     "Recruitment and Onboarding Policy": "11", "Resignation and Exit Policy": "12",
+    "New Joiner Onboarding Guide": "13", "Exit Process Guide": "14",
 }
 
 # (description, regex, file prefixes that must contain it)
@@ -89,8 +90,8 @@ files = sorted(KB.glob("*.md"))
 texts = {f.name[:2]: f.read_text(encoding="utf-8") for f in files}
 rows = []
 
-if len(files) != 12:
-    errors.append(f"Expected 12 knowledge-base documents, found {len(files)}")
+if len(files) != len(TITLES):
+    errors.append(f"Expected {len(TITLES)} knowledge-base documents, found {len(files)}")
 
 for f in files:
     key, text = f.name[:2], texts[f.name[:2]]
@@ -177,7 +178,7 @@ md = ["# Knowledge-Base Inventory — HR Assist", "",
 for r in rows:
     md.append(f"| {int(r['no'])} | {r['title']} | {r['doc_id']} | {r['version']} | {r['owner']} | "
               f"{r['effective_date']} | {r['next_review_date']} | `{r['file_name']}` | {r['topics']} |")
-md += ["", "All 12 documents have status **Current**. Superseded and conflicting documents used for "
+md += ["", f"All {len(rows)} documents have status **Current**. Superseded and conflicting documents used for "
        "testing are kept separately in `test_fixtures/` and are not part of this inventory."]
 (DOCS / "kb_inventory.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 

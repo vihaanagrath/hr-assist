@@ -177,6 +177,8 @@ synthetic: true
 | Sexual harassment | POSH Policy | ZT-HR-POL-010 |
 | Hiring, joining, probation | Recruitment and Onboarding Policy | ZT-HR-POL-011 |
 | Leaving the Company | Resignation and Exit Policy | ZT-HR-POL-012 |
+| Step-by-step onboarding checklist | New Joiner Onboarding Guide | ZT-HR-GDE-013 |
+| Step-by-step exit checklist | Exit Process Guide | ZT-HR-GDE-014 |
 
 ## 12. Changes to this handbook
 

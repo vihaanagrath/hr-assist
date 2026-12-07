@@ -12,7 +12,7 @@ Claude never searches the documents and never decides what happens next. Ordinar
 
 | File | Job | Stage |
 |---|---|---|
-| `knowledge_base/*.md` | The 12 approved policy documents | Source |
+| `knowledge_base/*.md` | The 14 approved policy and guide documents | Source |
 | `hr_assist/config.py` | Every setting: model, number of passages, thresholds | Settings |
 | `hr_assist/ingest.py` | Reads the documents, cleans them, splits them into chunks | RAG 1–3 |
 | `hr_assist/index.py` | Turns each chunk into a vector and stores it | RAG 4 |
@@ -39,9 +39,9 @@ Claude never searches the documents and never decides what happens next. Ordinar
 
 | Step | What happens | Detail |
 |---|---|---|
-| 1. Ingestion | Each policy file is read. The metadata block at the top (title, version, status, owner, effective date) is captured | 12 documents |
+| 1. Ingestion | Each policy file is read. The metadata block at the top (title, version, status, owner, effective date) is captured | 14 documents |
 | 2. Cleaning | The "synthetic document" banner and extra blank lines are removed. Headings and tables are kept | |
-| 3. Chunking | Each document is split at its numbered section headings. One chunk = one section, for example "3. Casual Leave" | 139 chunks, about 100 words each |
+| 3. Chunking | Each document is split at its numbered section headings. One chunk = one section, for example "3. Casual Leave" | 166 chunks, about 120 words each |
 | 4. Embedding and indexing | Each chunk is converted to a list of 384 numbers that represents its meaning, using the model `BAAI/bge-small-en-v1.5` running on this laptop. The vectors are stored in Chroma, a local vector database, with the metadata beside them | 384 dimensions |
 
 **Why chunk by section?** A fixed-size splitter would cut a rule away from its exception. Earned Leave section 5.6 says unused leave above 45 days lapses; section 5.7 gives the exception. Keeping the whole section together means the model always sees both.
@@ -153,7 +153,7 @@ Before a demo, press **Reset demo records** on the Employee records tab so the b
 
 **Is the workflow page a real flow builder like Langflow?** It is drawn from the real pipeline and the real trace of each message, so what lights up is what ran. It is view-only: the flow is defined in `pipeline.py`, not by dragging nodes.
 
-**Does the model read all 12 documents each time?** No. Only the 6 retrieved passages, about 600 words, are sent.
+**Does the model read all 14 documents each time?** No. Only the 6 retrieved passages, about 600 words, are sent.
 
 **Why two searches?** Meaning-based search handles paraphrases ("time off when unwell" finds Sick Leave). Keyword search handles exact terms and numbers. Fusing them was more reliable than either alone.
 

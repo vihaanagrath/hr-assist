@@ -9,7 +9,7 @@ except ImportError:
     pass
 
 ROOT = Path(__file__).resolve().parent.parent
-KB_DIR = ROOT / "knowledge_base"            # the 12 approved policy documents
+KB_DIR = ROOT / "knowledge_base"            # the 14 approved policy and guide documents
 FIXTURE_DIR = ROOT / "test_fixtures"        # stale / conflicting documents used only for testing
 DATA_DIR = ROOT / "data"                    # everything the app generates
 CHROMA_DIR = DATA_DIR / "chroma"            # vector store files

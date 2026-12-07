@@ -38,7 +38,7 @@ Read `docs/HOW_IT_WORKS.md`: the file map, the RAG flow step by step, every guar
 | `tests/` | 41 test cases, the test runner and the retrieval check |
 | `docs/HOW_IT_WORKS.md` | The explain-the-build guide |
 | `docs/company_profile.md` | The locked company rules: categories, bands, offices and every key figure. The source of truth for all documents |
-| `knowledge_base/` | The 12 policy documents the agent will answer from (about 15,000 words, 139 numbered sections) |
+| `knowledge_base/` | The 14 policy and guide documents the agent will answer from (about 21,600 words, 166 numbered sections) |
 | `docs/kb_inventory.md`, `docs/kb_inventory.csv` | Knowledge-base inventory: title, document ID, version, owner, dates, file name, topics |
 | `test_fixtures/` | Three deliberately imperfect documents for testing: a superseded policy, a conflicting circular and an upload containing a prompt injection |
 | `docs/architecture_recommendation.md` | The proposed architecture, the model decision, guardrails, test plan and build order |
@@ -69,7 +69,7 @@ Each document starts with a metadata block (document ID, version, status, owner,
 python3 scripts/check_kb.py
 ```
 
-The check confirms that all 12 documents have complete metadata and are current, that every cross-reference between documents points to a section that exists, that the key figures agree across documents, and that every date in the holiday calendar falls on the weekday stated. It also rewrites the inventory files.
+The check confirms that all 14 documents have complete metadata and are current, that every cross-reference between documents points to a section that exists, that the key figures agree across documents, and that every date in the holiday calendar falls on the weekday stated. It also rewrites the inventory files.
 
 ## Things to know before relying on the documents
 

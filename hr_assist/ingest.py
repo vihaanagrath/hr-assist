@@ -95,7 +95,7 @@ def chunk_document(path: Path, doc_no: str, is_fixture: bool = False) -> list[Ch
 
 
 def load_all_chunks() -> list[Chunk]:
-    """The 12 approved policies, plus the two test fixtures (flagged, and hidden unless switched on)."""
+    """The 14 approved policies and guides, plus the two test fixtures (flagged, and hidden unless switched on)."""
     chunks = []
     for path in sorted(config.KB_DIR.glob("*.md")):
         chunks += chunk_document(path, doc_no=path.name[:2])

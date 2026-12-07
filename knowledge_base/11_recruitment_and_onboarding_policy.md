@@ -1,15 +1,15 @@
 ---
 doc_id: ZT-HR-POL-011
 title: Recruitment and Onboarding Policy
-version: "2.0"
+version: "2.1"
 status: Current
 owner: Head – Talent Acquisition
 approved_by: Chief Human Resources Officer
-effective_date: 2026-04-01
-next_review_date: 2027-03-31
+effective_date: 2026-12-01
+next_review_date: 2027-11-30
 applies_to: Candidates, new joiners, regular employees, fixed-term employees and interns
-supersedes: Recruitment and Onboarding Policy v1.5 (effective 2024-10-01)
-topics: [hiring, offer, joining documents, background verification, probation, confirmation, induction, mandatory training, employee referral, internal job posting, rehire, interns]
+supersedes: Recruitment and Onboarding Policy v2.0 (effective 2026-04-01)
+topics: [hiring, offer, pre-boarding, joining documents, background verification, probation, probation goals, confirmation, induction, mandatory training, buddy, onboarding coordinator, employee referral, internal job posting, rehire, interns]
 synthetic: true
 ---
 
@@ -20,6 +20,8 @@ synthetic: true
 ## 1. Purpose
 
 1.1 This policy explains how Zenvora hires, what a new joiner must provide, and how probation, confirmation and induction work.
+
+1.2 This policy sets the rules. The New Joiner Onboarding Guide lists the same steps in order, stage by stage, with who does each step and where in MyZenvora it is done.
 
 ## 2. Hiring principles
 
@@ -36,6 +38,14 @@ synthetic: true
 3.2 A request to move the joining date by up to 15 days needs Talent Acquisition approval.
 
 3.3 Complete the pre-boarding forms and upload documents in MyZenvora > Pre-boarding at least 3 working days before joining.
+
+3.4 **Accepting the offer.** Accept the offer in MyZenvora > Pre-boarding. Pre-boarding access is created within 1 working day of acceptance.
+
+3.5 **Onboarding Coordinator.** Each new joiner is assigned an Onboarding Coordinator from HR Operations, who is the single point of contact from offer acceptance until the 30th day of service. The coordinator's name is shown in MyZenvora > Pre-boarding.
+
+3.6 **Welcome email.** At least 5 working days before the joining date, the Onboarding Coordinator emails your reporting time and office, the first-day agenda, and the names of your Reporting Manager and buddy.
+
+3.7 **Not joining on the agreed date.** If you do not join on the agreed date and do not inform the Onboarding Coordinator within 3 working days, the offer lapses.
 
 ## 4. Joining documents
 
@@ -55,6 +65,14 @@ synthetic: true
 
 4.3 If a document is not available on the first day, give a written undertaking and submit it within 30 days of joining.
 
+4.4 **Verification of originals.** The Onboarding Coordinator checks the originals against the uploaded copies on your first day and returns the originals to you the same day. The Company does not keep original documents.
+
+4.5 **Name or date mismatch.** If your name or date of birth differs between documents, upload a signed self-declaration explaining the difference. The Onboarding Coordinator tells you within 3 working days if anything more is needed.
+
+4.6 **Relieving letter still awaited.** If your previous employer has not yet issued the relieving letter, upload the resignation acceptance and the latest payslip, and submit the relieving letter within 30 days of joining under section 4.3.
+
+4.7 Each uploaded document shows a status in MyZenvora > Pre-boarding: Pending, Under Review, Verified or Rejected. A rejected document shows the reason and must be uploaded again within 5 working days.
+
 ## 5. Background verification
 
 5.1 Employment is subject to satisfactory background verification, carried out by an authorised agency with your written consent.
@@ -64,6 +82,12 @@ synthetic: true
 5.3 Verification starts when you accept the offer and is normally completed within 30 days of joining.
 
 5.4 If a discrepancy is found, you are asked to explain it in writing within 5 working days. A serious discrepancy or false information can lead to withdrawal of the offer or termination.
+
+5.5 **Status.** The overall status of your verification is shown in MyZenvora > Onboarding > Verification as In Progress, Clear, or Action Needed. The detailed report is confidential to HR.
+
+5.6 **Previous employer does not respond.** If a previous employer does not reply to the agency within 15 days, you are asked for other proof of that employment, such as payslips, bank statements showing salary credits, or the Provident Fund passbook.
+
+5.7 Confirmation under section 6 is not issued until verification is Clear.
 
 ## 6. Probation and confirmation
 
@@ -81,6 +105,12 @@ synthetic: true
 
 6.7 **What changes on confirmation:** you can take Earned Leave and Marriage Leave; you can claim the home-office set-up allowance; and the longer notice period for confirmed employees applies.
 
+6.8 **Probation goals.** Your Reporting Manager records your probation goals in MyZenvora > Performance within 15 days of joining and discusses progress with you at the end of the third month.
+
+6.9 **If probation is extended.** You receive a letter stating the reasons, the length of the extension and the goals to be met. Your Reporting Manager and HRBP review progress in the last 2 weeks of the extended period.
+
+6.10 **If you are not confirmed.** Employment may be ended during or at the end of probation with the notice in section 6.6, or pay in lieu of it.
+
 ## 7. Induction
 
 7.1 **First day.** HR orientation, identity card, laptop and system access, and introduction to your team and buddy.
@@ -94,6 +124,16 @@ synthetic: true
 7.5 **First 90 days.** New joiners work from the office on all 5 days for the first 90 days of service. See the Work-from-Home and Hybrid Policy, section 3.
 
 7.6 Group insurance cover starts on your joining date. Add your dependants within 30 days. See the Health Insurance and Benefits Policy, section 3.
+
+7.7 **Induction programme.** "Zenvora Start" runs on your first 2 working days. It covers the Company and its clients, HR policies and MyZenvora, information security, and your office facilities.
+
+7.8 **Role training plan.** Your Reporting Manager shares a role training plan in your first week, covering the tools, projects and people you need to know in your first 30 days.
+
+7.9 **If mandatory training is not completed in 30 days.** Access to client systems is suspended until the training is complete, and the delay is recorded in your probation review.
+
+7.10 **Feedback.** You are asked for feedback on your onboarding at 45 days. Answers go to HR Operations and are not shared with your Reporting Manager by name.
+
+7.11 The full list of steps, in order, is in the New Joiner Onboarding Guide.
 
 ## 8. Employee referral bonus
 
@@ -136,3 +176,7 @@ synthetic: true
 ## 12. Relocation
 
 12.1 Relocation support for a new hire, where the offer letter provides for it, is described in the Reimbursement Policy, section 10.
+
+## 13. Role of HR Assist
+
+13.1 HR Assist can explain this policy and walk you through the New Joiner Onboarding Guide one stage at a time. It cannot verify documents, see or change a background-verification result, set probation goals, or confirm employment. For those, contact your Onboarding Coordinator or HRBP.

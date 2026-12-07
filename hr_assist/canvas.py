@@ -113,7 +113,7 @@ def message_flow(trace: dict | None, n_chunks: int) -> dict:
              live=hits_table("bm25_rank")),
         dict(id="store", kind="data", x=665, y=410, title="Vector store", sub=f"Chroma · {n_chunks} policy chunks",
              file="data/chroma", on=bool(r),
-             what="Built once by the ingestion flow from the 12 policy documents. Each chunk is one numbered "
+             what="Built once by the ingestion flow from the 14 policy and guide documents. Each chunk is one numbered "
                   "section with its metadata (document, version, status, effective date).",
              live=""),
         dict(id="fusion", kind="rag", x=1095, y=316, title="Fuse, filter, gate", sub="RRF · top passages · confidence",
@@ -192,7 +192,7 @@ def ingestion_flow(stats: dict) -> dict:
         n(id="json", kind="data", x=1170, y=230, title="chunks.json", sub="Human-readable copy",
           file="data/chunks.json", what="The same chunks as a plain file, so you can open it and show exactly what was indexed."),
         n(id="check", kind="guard", x=250, y=310, title="Consistency checker", sub="52 figure checks · cross-references",
-          file="scripts/check_kb.py", what="Verifies that all 12 documents agree with each other on every figure, date and cross-reference before they are indexed."),
+          file="scripts/check_kb.py", what="Verifies that all 14 documents agree with each other on every figure, date and cross-reference before they are indexed."),
         n(id="hris", kind="records", x=710, y=380, title="Mock HR system (CSV)", sub="NOT ingested · read live instead",
           file="hris_data/*.csv", what="Employee leave, attendance and claims. Deliberately kept out of this flow: it changes all the time and is personal, so it is looked up by employee ID at question time and never embedded."),
     ]
