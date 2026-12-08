@@ -124,6 +124,7 @@ with tabs[3]:
         ("After the model", "Balance check", "A reply may never state more leave than the record shows", "records.py"),
         ("After the model", "False-claim filter", "Sentences claiming something was approved or submitted are removed", "guardrails.py"),
         ("Actions", "Explicit confirmation", "A request is recorded only after the word 'confirm', checked in code", "pipeline.py"),
+        ("Actions", "Escalation levels", "A query reaches HR only when the employee agrees or asks for a person and the agent cannot answer it; answerable questions are never raised (config.ESCALATION_LEVELS)", "config.py, pipeline.py"),
         ("Actions", "Minimal handoff", "HR receives a category and summary, not the employee's words, for the most sensitive topics", "pipeline.py"),
         ("Always", "Audit log", "Every turn, source and guardrail event is recorded", "db.py"),
     ], columns=["Stage", "Guardrail", "What it does", "Code"]), hide_index=True, use_container_width=True, height=530)

@@ -320,7 +320,9 @@ class HRAssist:
             intent = "sensitive"
         category = tripwire or (d.sensitive_category if d.sensitive_category != "none" else "other_sensitive")
         asks_human = asks_human or d.wants_human
-        if asks_human and intent != "sensitive":
+        # Escalation levels (config.ESCALATION_LEVELS). Asking for a person does not by itself raise a
+        # question to HR: if the message holds something the agent can answer, it is answered first.
+        if asks_human and intent in ("human_request", "small_talk"):
             intent = "human_request"
         kinds = [k for k in d.records_needed if k in records.KINDS]
         turn.router = {"intent": d.intent, "final_intent": intent, "standalone_query": d.standalone_query,
@@ -381,8 +383,10 @@ class HRAssist:
             turn.route = "decline_personal"
             turn.reply = ("I can look up your leave, attendance and reimbursement claim records, but I can't see "
                           "payslips, salary figures or bank details. Please check MyZenvora > Payroll or write to "
-                          "payroll@zenvora.example.\n\nI can explain the policy, or pass your question to a person in HR.")
-            self._offer_handoff(turn, session, "personal record query", text, [], False)
+                          "payroll@zenvora.example.\n\nI can explain the policy that applies.")
+            if asks_human:      # level 3: the employee asked for a person and the agent cannot answer this
+                turn.route = "handoff_created"
+                turn.reply += "\n\n" + self._handoff(turn, session, "personal record query", text, [], False)
             return
         if intent == "out_of_scope":
             turn.route = "decline_scope"
@@ -421,25 +425,47 @@ class HRAssist:
         record = self._records(turn, session, kinds) if kinds else None     # 4b. live records (not RAG)
         res = self._retrieve(turn, query, session, d.sub_questions, raw=text)  # 4. policy passages (RAG)
         if not res.confident and not record:
-            self._no_source(turn, session, text, "retrieval confidence below threshold")
+            # Nothing in the policy library is close to this question. Level 1: say so, and do not raise it
+            # to HR unless the employee asked for a person.
+            self._no_source(turn, session, text, "retrieval confidence below threshold", offer=False)
+            if asks_human:
+                turn.route = "handoff_created"
+                turn.reply = (turn.reply.split(" If you need")[0] + "\n\n"
+                              + self._handoff(turn, session, "question not covered by policy library", text, [], False))
             return
         reply = self._answer(turn, query, res, profile, session, upload, record=record)
         if turn.route in ("no_source", "conflict"):
+            # The policies are silent or disagree on an HR matter, so only HR can settle it.
             refs = [c["label"] for c in turn.citations]
-            self._offer_handoff(turn, session, "policy clarification", text, refs, False)
-            reply += "\n\nWould you like me to pass this to the HR Helpdesk?"
+            if asks_human:      # level 3
+                turn.route = "handoff_created"
+                reply += "\n\n" + self._handoff(turn, session, "policy clarification", text, refs, False)
+            else:               # level 2
+                self._offer_handoff(turn, session, "policy clarification", text, refs, False)
+                reply += "\n\nWould you like me to pass this to the HR Helpdesk?"
+        elif asks_human:
+            # Level 1 with a request for a person: the question is answered, so nothing is raised.
+            self._offer_handoff(turn, session, "general query", text, [c["label"] for c in turn.citations][:3], False)
+            turn.events.append("Employee asked for a person, but the question was answered from policy or records: not raised to HR")
+            reply += ("\n\nI could answer this from the policies and your records, so I have not passed it to HR. "
+                      "Would you still like me to connect you to a person?")
         elif session.draft:
             reply += f"\n\n(Your {REQUESTS[session.draft['type']]['name'].lower()} draft is still open.)"
         turn.reply = reply
 
     # ------------------------------------------------------------------ answer + output checks
-    def _no_source(self, turn, session, message, why):
+    def _no_source(self, turn, session, message, why, offer=True):
         turn.route = "no_source"
         turn.citations = []
         turn.events.append(f"No reliable source: {why}")
-        turn.reply = ("I could not find a reliable source for this in the approved HR policies, so I won't guess. "
-                      "Would you like me to pass your question to the HR Helpdesk?")
-        self._offer_handoff(turn, session, "question not covered by policy library", message, [], False)
+        if offer:
+            turn.reply = ("I could not find a reliable source for this in the approved HR policies, so I won't guess. "
+                          "Would you like me to pass your question to the HR Helpdesk?")
+            self._offer_handoff(turn, session, "question not covered by policy library", message, [], False)
+        else:
+            turn.events.append("Not raised to HR: nothing in the policy library is close to this question")
+            turn.reply = ("I could not find this in the approved HR policies, so I won't guess. If you need a person "
+                          "in HR for it, type “connect me to HR”.")
 
     def _answer(self, turn: Turn, query: str, res: RetrievalResult, profile, session, upload, sensitive=False,
                 record=None) -> str:

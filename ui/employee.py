@@ -87,7 +87,7 @@ with st.sidebar:
         st.rerun()
 
     st.divider()
-    labels = {k: f"{v['name']} ({'HR' if v['role'] == 'hr' else v['status'].split(' (')[0]})" for k, v in config.EMPLOYEES.items()}
+    labels = {k: f"{v['name']} ({v['status'].split(' (')[0]})" for k, v in config.EMPLOYEES.items()}
     chosen = st.selectbox("Demo sign-in", list(labels), format_func=labels.get, index=list(labels).index(emp_id),
                           help="There is no real login in this prototype. Pick a fictional employee to see the chat from their side.")
     if chosen != emp_id:

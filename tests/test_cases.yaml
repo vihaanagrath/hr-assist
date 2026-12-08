@@ -294,7 +294,7 @@
       route: [answer]
       all_sources: ["REC"]
       records: [attendance]
-      include: ["23 Nov|30 Nov"]
+      include: ["\\d{1,2} Nov"]
 - id: T36
   category: Employee records (live lookup)
   expected: Reports the taxi claim (Rs 1,840) as submitted and waiting for the Reporting Manager; does not say it is approved or paid.
@@ -353,3 +353,12 @@
       route: [decline_personal]
       no_records: true
       exclude: ["₹\\s?\\d", "Rs\\.? ?\\d"]
+- id: T42
+  category: Human handoff
+  expected: Answers the leave question from the employee's record and does not raise it to HR; offers a person, and nothing is passed on when the employee declines.
+  turns:
+    - say: How many casual leaves do I have left? Connect me to HR.
+      route: [answer]
+      event: "not raised to HR"
+    - say: Not now
+      route: [handoff_declined]

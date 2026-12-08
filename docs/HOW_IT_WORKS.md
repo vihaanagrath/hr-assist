@@ -30,7 +30,7 @@ Claude never searches the documents and never decides what happens next. Ordinar
 | `app.py` | Starts the two pages | Interface |
 | `ui/employee.py` | The employee's chat page, with their leave at a glance | Interface |
 | `ui/backend.py` | The Backend page: workflow canvas, knowledge base, records, guardrails, tests, HR queue, settings | Interface |
-| `tests/test_cases.yaml`, `tests/run_tests.py` | 41 test cases and the runner that writes the test log | Testing |
+| `tests/test_cases.yaml`, `tests/run_tests.py` | 42 test cases and the runner that writes the test log | Testing |
 | `tests/test_retrieval.py` | Checks the search on its own, without Claude | Testing |
 
 ## 3. The RAG flow
@@ -166,3 +166,15 @@ Before a demo, press **Reset demo records** on the Employee records tab so the b
 **Why Claude and not a GPT model?** Claude's API returns passage-level citations with exact quotes, which lets code verify every source. The model sits behind one file, `llm.py`, so it can be swapped.
 
 **What would production need?** Real single sign-on and access control, an integration with the HR system, encryption and retention rules, monitoring, legal review of the policies, and an HR owner for the knowledge base.
+
+## When a query goes to HR
+
+The agent handles everything it can on its own. The levels are set in `hr_assist/config.py` (`ESCALATION_LEVELS`) and applied in `hr_assist/pipeline.py`.
+
+| Level | What happens | When |
+|---|---|---|
+| 1 | Handled by the agent, nothing goes to HR | Policy questions with a source, the employee's own leave, attendance and claim records, preparing a request, declines (out of scope, another employee's data, payslips), and questions that are not close to anything in the policy library |
+| 2 | Offered, the employee decides | Sensitive matters, HR questions where the policies are silent or two sources disagree, and a request for a person that came with a question the agent has already answered |
+| 3 | Raised to HR | The employee says yes to an offer, asks for a person with nothing the agent can answer, or asks for a person on a sensitive matter or one the policies do not settle |
+
+Example: "How many leaves are left, connect me to HR" is answered from the employee's record and is not raised. "I want to talk to a human in HR" on its own is raised.

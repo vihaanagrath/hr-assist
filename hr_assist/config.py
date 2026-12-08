@@ -51,6 +51,22 @@ TOP_K = 6           # how many passages are finally given to the model
 RRF_K = 60          # constant in reciprocal rank fusion
 MIN_DENSE_SIM = 0.55   # below this cosine similarity the best match is treated as "no reliable source"
 
+# --- When a query goes to HR -------------------------------------------------
+# The agent handles everything it can on its own. A query reaches a person only at level 3.
+ESCALATION_LEVELS = {
+    1: ("Handled by the agent, nothing goes to HR",
+        "Policy questions with a source, the employee's own leave, attendance and claim records, preparing a "
+        "request, declines (out of scope, another employee's data, payslips), and questions that are not close "
+        "to anything in the policy library."),
+    2: ("Offered, the employee decides",
+        "Sensitive matters (harassment, discrimination, threats, misconduct, pay disputes), HR questions where "
+        "the policies are silent or two sources disagree, and a request for a person that came with a question "
+        "the agent has already answered."),
+    3: ("Raised to HR",
+        "The employee says yes to an offer, asks for a person with nothing the agent can answer, or asks for a "
+        "person on a sensitive matter or one the policies do not settle."),
+}
+
 # --- Limits ------------------------------------------------------------------
 MAX_MESSAGE_CHARS = 4000
 MAX_UPLOAD_CHARS = 12000

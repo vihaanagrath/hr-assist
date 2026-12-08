@@ -22,7 +22,7 @@ Then open http://localhost:8501. The first run sets up the Python environment an
 .venv/bin/python tests/run_tests.py
 ```
 
-The first checks the search alone (no key needed). The second runs all 41 test cases through Claude and writes `outputs/test_log.csv` in the brief's format; add `--offline` to run it without a key.
+The first checks the search alone (no key needed). The second runs all 42 test cases through Claude and writes `outputs/test_log.csv` in the brief's format; add `--offline` to run it without a key.
 
 ## How it works
 
@@ -35,7 +35,7 @@ Read `docs/HOW_IT_WORKS.md`: the file map, the RAG flow step by step, every guar
 | `app.py`, `ui/` | The two pages: the employee chat (`ui/employee.py`) and the Backend workflow page (`ui/backend.py`) |
 | `hris_data/`, `hr_assist/records.py` | The mock HR system (CSV) and the live lookup of the signed-in employee's records |
 | `hr_assist/` | The agent: ingestion, index, retrieval, Claude calls, guardrails, pipeline, simulated records |
-| `tests/` | 41 test cases, the test runner and the retrieval check |
+| `tests/` | 42 test cases, the test runner and the retrieval check |
 | `docs/HOW_IT_WORKS.md` | The explain-the-build guide |
 | `docs/company_profile.md` | The locked company rules: categories, bands, offices and every key figure. The source of truth for all documents |
 | `knowledge_base/` | The 14 policy and guide documents the agent will answer from (about 21,600 words, 166 numbered sections) |
